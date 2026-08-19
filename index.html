@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap" rel="stylesheet">
+
+  <title>Frontend Mentor | Calculator app</title>
+</head>
+<body>
+
+  <main class="calculator" data-theme="1">
+    <header class="calculator__header">
+      <h1 class="calculator__logo">calc</h1>
+      <div class="theme-switcher">
+        <span class="theme-switcher__labels" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span>
+        </span>
+        <span class="theme-switcher__text">THEME</span>
+        <button
+          type="button"
+          class="theme-switcher__toggle"
+          role="slider"
+          aria-label="Select theme"
+          aria-valuemin="1"
+          aria-valuemax="3"
+          aria-valuenow="1"
+          id="theme-toggle"
+        >
+          <span class="theme-switcher__knob"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="calculator__screen" id="screen">0</div>
+
+    <div class="calculator__keypad">
+      <button class="key key--number" data-key="7">7</button>
+      <button class="key key--number" data-key="8">8</button>
+      <button class="key key--number" data-key="9">9</button>
+      <button class="key key--delete" data-action="delete">DEL</button>
+
+      <button class="key key--number" data-key="4">4</button>
+      <button class="key key--number" data-key="5">5</button>
+      <button class="key key--number" data-key="6">6</button>
+      <button class="key key--number" data-operator="+">+</button>
+
+      <button class="key key--number" data-key="1">1</button>
+      <button class="key key--number" data-key="2">2</button>
+      <button class="key key--number" data-key="3">3</button>
+      <button class="key key--number" data-operator="-">-</button>
+
+      <button class="key key--number" data-key=".">.</button>
+      <button class="key key--number" data-key="0">0</button>
+      <button class="key key--number" data-operator="/">/</button>
+      <button class="key key--number" data-operator="x">x</button>
+
+      <button class="key key--reset" data-action="reset">RESET</button>
+      <button class="key key--equals" data-action="equals">=</button>
+    </div>
+  </main>
+
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Made by _Ray.
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

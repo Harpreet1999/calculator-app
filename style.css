@@ -1,0 +1,262 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Themes ---------- */
+:root,
+[data-theme="1"] {
+  --clr-bg: hsl(222, 26%, 31%);
+  --clr-toggle-keypad-bg: hsl(223, 31%, 20%);
+  --clr-screen-bg: hsl(224, 36%, 15%);
+
+  --clr-key-bg: hsl(225, 21%, 49%);
+  --clr-key-shadow: hsl(224, 28%, 35%);
+  --clr-key-text: hsl(0, 0%, 100%);
+
+  --clr-key-toggle-bg: hsl(6, 63%, 50%);
+  --clr-key-toggle-shadow: hsl(6, 70%, 34%);
+  --clr-key-toggle-text: hsl(0, 0%, 100%);
+
+  --clr-key-light-bg: hsl(30, 25%, 89%);
+  --clr-key-light-shadow: hsl(28, 16%, 65%);
+  --clr-key-light-text: hsl(221, 14%, 31%);
+
+  --clr-text-main: hsl(0, 0%, 100%);
+  --clr-screen-text: hsl(0, 0%, 100%);
+}
+
+[data-theme="2"] {
+  --clr-bg: hsl(0, 0%, 90%);
+  --clr-toggle-keypad-bg: hsl(0, 5%, 81%);
+  --clr-screen-bg: hsl(0, 0%, 93%);
+
+  --clr-key-bg: hsl(185, 42%, 37%);
+  --clr-key-shadow: hsl(185, 58%, 25%);
+  --clr-key-text: hsl(0, 0%, 100%);
+
+  --clr-key-toggle-bg: hsl(25, 98%, 40%);
+  --clr-key-toggle-shadow: hsl(25, 99%, 27%);
+  --clr-key-toggle-text: hsl(0, 0%, 100%);
+
+  --clr-key-light-bg: hsl(45, 7%, 89%);
+  --clr-key-light-shadow: hsl(35, 11%, 61%);
+  --clr-key-light-text: hsl(60, 10%, 19%);
+
+  --clr-text-main: hsl(60, 10%, 19%);
+  --clr-screen-text: hsl(60, 10%, 19%);
+}
+
+[data-theme="3"] {
+  --clr-bg: hsl(268, 75%, 9%);
+  --clr-toggle-keypad-bg: hsl(268, 71%, 12%);
+  --clr-screen-bg: hsl(268, 71%, 12%);
+
+  --clr-key-bg: hsl(281, 89%, 26%);
+  --clr-key-shadow: hsl(285, 91%, 52%);
+  --clr-key-text: hsl(52, 100%, 62%);
+
+  --clr-key-toggle-bg: hsl(176, 100%, 44%);
+  --clr-key-toggle-shadow: hsl(177, 92%, 70%);
+  --clr-key-toggle-text: hsl(198, 20%, 13%);
+
+  --clr-key-light-bg: hsl(268, 47%, 21%);
+  --clr-key-light-shadow: hsl(290, 70%, 36%);
+  --clr-key-light-text: hsl(52, 100%, 62%);
+
+  --clr-text-main: hsl(52, 100%, 62%);
+  --clr-screen-text: hsl(52, 100%, 62%);
+}
+
+/* ---------- Base ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--clr-bg);
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 540px;
+}
+
+.calculator__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.calculator__logo {
+  color: var(--clr-text-main);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+}
+
+/* ---------- Theme switcher ---------- */
+.theme-switcher {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  align-items: center;
+  justify-items: end;
+}
+
+.theme-switcher__labels {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 90px;
+  color: var(--clr-text-main);
+  font-size: 0.7rem;
+  padding: 0 6px;
+}
+
+.theme-switcher__text {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--clr-text-main);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.theme-switcher__toggle {
+  grid-column: 2;
+  grid-row: 2;
+  width: 90px;
+  height: 26px;
+  background-color: var(--clr-toggle-keypad-bg);
+  border-radius: 999px;
+  position: relative;
+  padding: 0;
+}
+
+.theme-switcher__knob {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translate(0, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--clr-key-toggle-bg);
+  transition: left 0.2s ease;
+}
+
+.theme-switcher__toggle[aria-valuenow="2"] .theme-switcher__knob {
+  left: calc(50% - 9px);
+}
+
+.theme-switcher__toggle[aria-valuenow="3"] .theme-switcher__knob {
+  left: calc(100% - 26px);
+}
+
+/* ---------- Screen ---------- */
+.calculator__screen {
+  background-color: var(--clr-screen-bg);
+  color: var(--clr-screen-text);
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem;
+  text-align: right;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* ---------- Keypad ---------- */
+.calculator__keypad {
+  background-color: var(--clr-toggle-keypad-bg);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.key {
+  background-color: var(--clr-key-light-bg);
+  color: var(--clr-key-light-text);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--clr-key-light-shadow);
+  font-size: clamp(1.1rem, 4vw, 1.75rem);
+  padding: 0.75rem 0;
+  transition: transform 0.05s ease;
+}
+
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--clr-key-light-shadow);
+}
+
+.key--delete,
+.key--reset {
+  background-color: var(--clr-key-bg);
+  color: var(--clr-key-text);
+  box-shadow: 0 4px 0 var(--clr-key-shadow);
+  font-size: clamp(0.9rem, 3vw, 1.25rem);
+}
+
+.key--delete:active,
+.key--reset:active {
+  box-shadow: 0 2px 0 var(--clr-key-shadow);
+}
+
+.key--equals {
+  background-color: var(--clr-key-toggle-bg);
+  color: var(--clr-key-toggle-text);
+  box-shadow: 0 4px 0 var(--clr-key-toggle-shadow);
+}
+
+.key--equals:active {
+  box-shadow: 0 2px 0 var(--clr-key-toggle-shadow);
+}
+
+.key--reset,
+.key--equals {
+  grid-column: span 2;
+}
+
+/* ---------- Attribution ---------- */
+.attribution {
+  position: fixed;
+  bottom: 0.5rem;
+  left: 0;
+  right: 0;
+  font-size: 11px;
+  text-align: center;
+  color: var(--clr-text-main);
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 600px) {
+  .calculator__keypad {
+    padding: 1.75rem;
+    gap: 1.25rem;
+  }
+
+  .calculator__screen {
+    padding: 2rem 1.75rem;
+  }
+}
